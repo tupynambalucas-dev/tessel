@@ -5,6 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@11.1.2",
   "scripts": {
+    "prepare": "lefthook install",
     "// APPS ": "----------------------------------------------------",
     "dev:web": "pnpm --filter @tessel/platform-web dev",
     "build:web": "pnpm --filter @tessel/platform-web build",
@@ -37,6 +38,7 @@
     "eslint-plugin-react-hooks": "catalog:web-stack",
     "eslint-plugin-react-refresh": "catalog:web-stack",
     "kill-port": "catalog:",
+    "lefthook": "catalog:",
     "prettier": "catalog:tooling-stack",
     "rimraf": "catalog:",
     "tsx": "catalog:",
