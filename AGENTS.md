@@ -1,6 +1,14 @@
 # Tessel Spatial Ecosystem Agent Context
 
 This document serves as the root context router (Layer 1) for AI agents operating within
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tessel/root typecheck
+pnpm --filter @tessel/root build
+```
+
 the `tupynambalucas-dev/tessel` proprietary software monorepo.
 
 ## Architectural Boundaries
@@ -45,6 +53,7 @@ the `tupynambalucas-dev/tessel` proprietary software monorepo.
 ## Architectural Plans & Artifact Dual-Storage Standard
 
 Architectural blueprints, technical analyses, and master plans follow strict enterprise storage standards:
+
 - **Storage Location**: Blueprints, analyses, and reports reside in `<target-repo>/.agents/plans/<artifact-slug>/` (or `<target-repo>/.agents/plans/<artifact-slug>.md`) within the respective repository for which the artifact is created. Creating a `plans/` directory at the root of any repository is strictly prohibited.
 - **Topologies**: Topology 1 (Single-File Artifact) for atomic refactors, analyses, and reports; Topology 2 (Multi-Artifact Suite) for multi-domain frameworks with master `README.md` and numbered domain documents.
 - **Dual-Storage Invariant**: Whenever an agent creates an architectural plan, analysis, or report artifact in the Antigravity conversation directory (`<appDataDir>/brain/<conversation-id>/`), an identical synchronized copy MUST ALWAYS be mirrored in `<target-repo>/.agents/plans/<artifact-slug>/` (or `<target-repo>/.agents/plans/<artifact-slug>.md`).
@@ -58,7 +67,7 @@ Agents operating within this repository MUST autonomously engage the correspondi
   - **`plan-architect`**: Designing, structuring, authoring, and auditing architectural plans, technical analyses, and governance reports following the dual-storage standard.
   - **`router-architect`**: Authoring, auditing, or updating hierarchical `AGENTS.md` context routers.
 - **Repository Governance Plugin (`@tupynambalucas-dev/plugin-repo`)**:
-  - **`monorepo-architect`**: Maintaining monorepo configurations, pnpm catalogs, package scopes, and Turborepo pipelines.
+  - **`pnpm-workspace-architect`**: Maintaining monorepo configurations, pnpm catalogs, package scopes, and Turborepo pipelines.
   - **`readme-architect` & `readme-auditor`**: Authoring or auditing `README.md` files and preserving recursive navigation.
   - **`community-health-architect`**: Auditing and aligning governance and health files.
 - **GitHub Flow Plugin (`@tupynambalucas-dev/plugin-github-flow`)**:
