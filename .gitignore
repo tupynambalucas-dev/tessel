@@ -1,6 +1,6 @@
-node_modules/
+﻿node_modules/
 
-# --- Ambiente e Segredos (CRÍTICO) ---
+# --- Ambiente e Segredos (CRÃTICO) ---
 # Ignora todos os arquivos de env
 .env
 .env.*
@@ -37,3 +37,6 @@ lerna-debug.log*
 *.sw?
 # Agent Plans Container (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
 .agents/plans/
+
+# Local CLI Caches
+.cloudflare/
