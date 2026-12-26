@@ -10,7 +10,7 @@ packages:
 
 catalog:
   '@types/node': '^26.6.12'
-  'typescript': '^7.1.2'
+  'typescript': '^6.0.3'
   'tsx': '^4.23.16'
   'rimraf': '^6.1.5'
   'turbo': '2.11.17'
