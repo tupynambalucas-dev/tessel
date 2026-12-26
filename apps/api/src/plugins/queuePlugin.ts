@@ -35,14 +35,14 @@ const queuePlugin: FastifyPluginAsync<QueuePluginOptions> = async (server, opts)
   });
 
   const scheduleJobs = async () => {
-    await cycleQueue.add(
-      'archive-expired-cycles',
-      {},
+    await cycleQueue.upsertJobScheduler(
+      'archive-expired-cycles-cron',
       {
-        repeat: {
-          pattern: '0 * * * *', // In every o'clock
-        },
-        jobId: 'archive-expired-cycles-cron',
+        pattern: '0 * * * *', // In every o'clock
+      },
+      {
+        name: 'archive-expired-cycles',
+        data: {},
       },
     );
     server.log.info('[Queue] Job de arquivamento agendado.');
