@@ -1,27 +1,38 @@
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in tessel/packages/core. If you have not read the parent AGENTS.md file(s) in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
-# Tessel packages/core Agent Context Router (`tessel/packages/core`)
+# Tessel Core Contracts Agent Context Router (`@tessel/core`)
 
-Layer-3 context router for `tessel/packages/core/`: Shared TypeScript contracts and domain primitives for Tessel.
+Layer-3 context router for `@tessel/core` (`packages/core/`), the Single Source of Truth (SSOT) centralizing shared Zod v4 contracts, XState v5 state machines, Rapier physics constants, and i18n definitions.
 
 ## Verification Commands (Commands-First)
 
 ```bash
 pnpm --filter @tessel/core typecheck
+pnpm --filter @tessel/core lint
 pnpm --filter @tessel/core build
 ```
 
-## Operational Guardrails
+## Architectural Boundaries & Ubiquitous Language
 
-- Keep dependencies unidirectional and consume shared contracts from `packages/core`.
-- See [`README.md`](./README.md) for package overview and local usage.
+- **Shared-First Contract SSOT**: Guarantees 100% contract parity between asynchronous Social Hub runtimes (`@tessel/hub`, `@tessel/api`) and synchronous 3D Instances (`@tessel/game`, `@tessel/game-server`).
+- **Domain Exports**: Houses Zod v4 validation schemas, deterministic XState v5 machines (matchmaking, room provisioning, character locomotion), Rapier 3D physics constants/bitmasks, and inferred TypeScript types.
+
+## Navigation Table
+
+| Layer | Structural Unit                | Context Router                       | Documentation                        | Responsibility                                                     |
+| :---: | :----------------------------- | :----------------------------------- | :----------------------------------- | :----------------------------------------------------------------- |
+| **1** | **Monorepo Root (`../../`)**   | [`../../AGENTS.md`](../../AGENTS.md) | [`../../README.md`](../../README.md) | Workspace orchestration, catalogs, and global pipeline scripts.    |
+| **2** | **Packages Subsystem (`../`)** | [`../AGENTS.md`](../AGENTS.md)       | [`../README.md`](../README.md)       | Shared domain packages boundary rules and navigation.              |
+| **3** | **Core Package (`.`)**         | [`AGENTS.md`](./AGENTS.md)           | [`README.md`](./README.md)           | Exported contracts, XState machines, physics presets, and scripts. |
+
+## Operational & Security Guardrails
+
+- **Zero Runtime Coupling**: Keep `@tessel/core` strictly platform-agnostic with zero browser, Electron, Fastify, or database dependencies.
+- **3-Layer Ceiling**: Never create child `AGENTS.md` or boilerplate `README.md` files inside `src/`.
 
 ## Required Skills
 
-- `router-architect`, `readme-architect`, `pnpm-workspace-architect`.
+- `pnpm-workspace-architect`, `router-architect`, `readme-architect`.
