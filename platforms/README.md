@@ -1,12 +1,15 @@
-# Tessel platforms (`tessel/platforms`)
+# Tessel Delivery Platforms (`tessel/platforms`)
 
-Desktop and web delivery platforms for Tessel.
+Host runtime shells (`@tessel/platform-web` and `@tessel/platform-desktop`) that bootstrap the `@tessel/hub` social layer and `@tessel/game` WebGPU 3D spatial engine.
 
 ---
 
-## 1. Overview & Responsibilities
+## 1. Platforms & Navigation
 
-See [AGENTS.md](./AGENTS.md) for scoped verification commands and architectural boundaries.
+| Package                    | Path                 | Documentation                              | Agent Context                              | Responsibility                                              |
+| :------------------------- | :------------------- | :----------------------------------------- | :----------------------------------------- | :---------------------------------------------------------- |
+| `@tessel/platform-web`     | `platforms/web/`     | [`web/README.md`](./web/README.md)         | [`web/AGENTS.md`](./web/AGENTS.md)         | Vite 8 + React 19 browser host shell.                       |
+| `@tessel/platform-desktop` | `platforms/desktop/` | [`desktop/README.md`](./desktop/README.md) | [`desktop/AGENTS.md`](./desktop/AGENTS.md) | Electron 41 + `electron-vite` cross-platform desktop shell. |
 
 ---
 
