@@ -76,18 +76,20 @@ tessel/
 
 ## 2. Subsystems & Navigation
 
-| Subsystem / Workspace | Package / Scope | Documentation | Agent Context | Responsibilities |
-| :--- | :--- | :--- | :--- | :--- |
-| **`apps/api`** | `@tessel/api` | [`apps/api/README.md`](./apps/api/README.md) | *(inherits root)* | Stateless Fastify v5 backend authority, authentication, social feeds, and room orchestration. |
-| **`apps/game-server`** | `@tessel/game-server` | [`apps/game-server/README.md`](./apps/game-server/README.md) | *(inherits root)* | Stateful Dedicated Game Server (DGS) running authoritative Rapier 3D ticks and Geckos.io sync. |
-| **`packages/core`** | `@tessel/core` | [`packages/core/README.md`](./packages/core/README.md) | *(inherits root)* | Single Source of Truth (SSOT) housing Zod v4 schemas, XState machines, and physics presets. |
-| **`packages/game`** | `@tessel/game` | [`packages/game/README.md`](./packages/game/README.md) | *(inherits root)* | WebGPU / Three.js / React Three Fiber 3D scene orchestrator, character controllers, and Rapier physics. |
-| **`packages/hub`** | `@tessel/hub` | [`packages/hub/README.md`](./packages/hub/README.md) | *(inherits root)* | Social Hub React 19 UI components, timelines, messaging, and Zustand state stores. |
-| **`platforms/web`** | `@tessel/platform-web` | [`platforms/web/README.md`](./platforms/web/README.md) | *(inherits root)* | Vite 8 web host shell initializing `@tessel/hub` and `@tessel/game`. |
-| **`platforms/desktop`** | `@tessel/platform-desktop` | [`platforms/desktop/README.md`](./platforms/desktop/README.md) | *(inherits root)* | Electron 41 desktop host client with native window management and auto-update support. |
-| **`studio`** | `@tessel/studio` | [`studio/README.md`](./studio/README.md) | *(inherits root)* | Brand design tokens, SVG icon library, self-hosted Penpot compose stack, and Blender pipelines. |
-| **`tools`** | `@tessel/tools` | [`tools/README.md`](./tools/README.md) | *(inherits root)* | Developer automation scripts and workspace verification utilities. |
-| **`knowledge-base`** | `@tessel/knowledge-base` | [`knowledge-base/README.md`](./knowledge-base/README.md) | *(inherits root)* | Docusaurus v3 technical documentation portal for Tessel architecture and design guides. |
+| Subsystem / Workspace   | Package / Scope            | Documentation                                                  | Agent Context                                                  | Responsibilities                                                                                        |
+| :---------------------- | :------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| **`apps/api`**          | `@tessel/api`              | [`apps/api/README.md`](./apps/api/README.md)                   | [`apps/api/AGENTS.md`](./apps/api/AGENTS.md)                   | Stateless Fastify v5 backend authority, authentication, social feeds, and room orchestration.           |
+| **`apps/game-server`**  | `@tessel/game-server`      | [`apps/game-server/README.md`](./apps/game-server/README.md)   | _(inherits root)_                                              | Stateful Dedicated Game Server (DGS) running authoritative Rapier 3D ticks and Geckos.io sync.          |
+| **`packages`**          | `tessel/packages`          | [`packages/README.md`](./packages/README.md)                   | [`packages/AGENTS.md`](./packages/AGENTS.md)                   | Shared domain package subsystem (`core`, `game`, `hub`).                                                |
+| **`packages/core`**     | `@tessel/core`             | [`packages/core/README.md`](./packages/core/README.md)         | [`packages/core/AGENTS.md`](./packages/core/AGENTS.md)         | Single Source of Truth (SSOT) housing Zod v4 schemas, XState machines, and physics presets.             |
+| **`packages/game`**     | `@tessel/game`             | [`packages/game/README.md`](./packages/game/README.md)         | [`packages/game/AGENTS.md`](./packages/game/AGENTS.md)         | WebGPU / Three.js / React Three Fiber 3D scene orchestrator, character controllers, and Rapier physics. |
+| **`packages/hub`**      | `@tessel/hub`              | [`packages/hub/README.md`](./packages/hub/README.md)           | [`packages/hub/AGENTS.md`](./packages/hub/AGENTS.md)           | Social Hub React 19 UI components, timelines, messaging, and Zustand state stores.                      |
+| **`platforms`**         | `tessel/platforms`         | [`platforms/README.md`](./platforms/README.md)                 | [`platforms/AGENTS.md`](./platforms/AGENTS.md)                 | Delivery host shells subsystem (`web`, `desktop`).                                                      |
+| **`platforms/web`**     | `@tessel/platform-web`     | [`platforms/web/README.md`](./platforms/web/README.md)         | [`platforms/web/AGENTS.md`](./platforms/web/AGENTS.md)         | Vite 8 web host shell initializing `@tessel/hub` and `@tessel/game`.                                    |
+| **`platforms/desktop`** | `@tessel/platform-desktop` | [`platforms/desktop/README.md`](./platforms/desktop/README.md) | [`platforms/desktop/AGENTS.md`](./platforms/desktop/AGENTS.md) | Electron 41 desktop host client with native window management and auto-update support.                  |
+| **`studio`**            | `@tessel/studio`           | [`studio/README.md`](./studio/README.md)                       | [`studio/AGENTS.md`](./studio/AGENTS.md)                       | Brand design tokens, SVG icon library, self-hosted Penpot compose stack, and Blender pipelines.         |
+| **`tools`**             | `@tessel/tools`            | [`tools/README.md`](./tools/README.md)                         | [`tools/AGENTS.md`](./tools/AGENTS.md)                         | Developer automation scripts and workspace verification utilities.                                      |
+| **`knowledge-base`**    | `@tessel/knowledge-base`   | [`knowledge-base/README.md`](./knowledge-base/README.md)       | [`knowledge-base/AGENTS.md`](./knowledge-base/AGENTS.md)       | Docusaurus v3 technical documentation portal for Tessel architecture and design guides.                 |
 
 ### Governance & Product Artifacts
 
@@ -101,13 +103,13 @@ tessel/
 
 Runtime secrets and service endpoints for `@tessel/api`, `@tessel/game-server`, and `@tessel/studio` are injected via **Infisical** or local `.env` files excluded from version control:
 
-| Variable Name | Target Workspace | Purpose |
-| :--- | :--- | :--- |
-| `NODE_ENV` / `SERVER_PORT` | `apps/api` | Runtime mode (`development` / `production`) and HTTP listener port (default `3000`). |
-| `MONGO_URI` | `apps/api` | MongoDB connection string for persistent user accounts and social graph documents. |
-| `REDIS_HOST` / `REDIS_PORT` | `apps/api` | Redis endpoint for session caching and BullMQ background job queues. |
-| `JWT_SECRET` / `SESSION_SECRET` | `apps/api` | Cryptographic signing keys for JWT tokens and cookie sessions. |
-| `PENPOT_SECRET_KEY` / `PENPOT_DATABASE_URI` | `studio` | Self-hosted Penpot design studio credentials (`studio/penpot/`). |
+| Variable Name                               | Target Workspace | Purpose                                                                              |
+| :------------------------------------------ | :--------------- | :----------------------------------------------------------------------------------- |
+| `NODE_ENV` / `SERVER_PORT`                  | `apps/api`       | Runtime mode (`development` / `production`) and HTTP listener port (default `3000`). |
+| `MONGO_URI`                                 | `apps/api`       | MongoDB connection string for persistent user accounts and social graph documents.   |
+| `REDIS_HOST` / `REDIS_PORT`                 | `apps/api`       | Redis endpoint for session caching and BullMQ background job queues.                 |
+| `JWT_SECRET` / `SESSION_SECRET`             | `apps/api`       | Cryptographic signing keys for JWT tokens and cookie sessions.                       |
+| `PENPOT_SECRET_KEY` / `PENPOT_DATABASE_URI` | `studio`         | Self-hosted Penpot design studio credentials (`studio/penpot/`).                     |
 
 ---
 
@@ -143,23 +145,23 @@ pnpm dev:desktop
 
 ## 5. Development & Pipeline Scripts
 
-| Command | Description |
-| :--- | :--- |
-| `pnpm dev:web` | Starts `@tessel/platform-web` Vite development server in watch mode. |
-| `pnpm build:web` | Builds `@tessel/platform-web` production web bundle. |
-| `pnpm dev:desktop` | Starts `@tessel/platform-desktop` Electron development client. |
-| `pnpm build:desktop` | Compiles and packages `@tessel/platform-desktop` via `electron-vite` and `electron-builder`. |
-| `pnpm dev:api` | Starts `@tessel/api` Fastify backend authority in watch mode. |
-| `pnpm build:api` | Compiles `@tessel/api` TypeScript sources to `dist/`. |
-| `pnpm start:api` | Runs the compiled `@tessel/api` production server. |
-| `pnpm lint` | Executes `turbo lint` static analysis across all monorepo workspaces. |
-| `pnpm penpot:up` | Starts the self-hosted Penpot design studio container stack (`@tessel/studio`). |
-| `pnpm penpot:down` | Stops the self-hosted Penpot container stack. |
-| `pnpm penpot:reset` | Recreates the Penpot container stack from scratch. |
-| `pnpm penpot:update` | Pulls the latest Penpot container images and restarts services. |
-| `pnpm penpot:aide:up` | Starts the Penpot AI assistant service (`aide`). |
-| `pnpm penpot:aide:down` | Stops the Penpot AI assistant service (`aide`). |
-| `pnpm project:clean` | Cleans `node_modules` directories interactively via `npkill`. |
+| Command                 | Description                                                                                  |
+| :---------------------- | :------------------------------------------------------------------------------------------- |
+| `pnpm dev:web`          | Starts `@tessel/platform-web` Vite development server in watch mode.                         |
+| `pnpm build:web`        | Builds `@tessel/platform-web` production web bundle.                                         |
+| `pnpm dev:desktop`      | Starts `@tessel/platform-desktop` Electron development client.                               |
+| `pnpm build:desktop`    | Compiles and packages `@tessel/platform-desktop` via `electron-vite` and `electron-builder`. |
+| `pnpm dev:api`          | Starts `@tessel/api` Fastify backend authority in watch mode.                                |
+| `pnpm build:api`        | Compiles `@tessel/api` TypeScript sources to `dist/`.                                        |
+| `pnpm start:api`        | Runs the compiled `@tessel/api` production server.                                           |
+| `pnpm lint`             | Executes `turbo lint` static analysis across all monorepo workspaces.                        |
+| `pnpm penpot:up`        | Starts the self-hosted Penpot design studio container stack (`@tessel/studio`).              |
+| `pnpm penpot:down`      | Stops the self-hosted Penpot container stack.                                                |
+| `pnpm penpot:reset`     | Recreates the Penpot container stack from scratch.                                           |
+| `pnpm penpot:update`    | Pulls the latest Penpot container images and restarts services.                              |
+| `pnpm penpot:aide:up`   | Starts the Penpot AI assistant service (`aide`).                                             |
+| `pnpm penpot:aide:down` | Stops the Penpot AI assistant service (`aide`).                                              |
+| `pnpm project:clean`    | Cleans `node_modules` directories interactively via `npkill`.                                |
 
 ---
 

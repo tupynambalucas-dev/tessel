@@ -1,71 +1,47 @@
-# Tessel Spatial Ecosystem Agent Context Router (`tupynambalucas-dev/tessel`)
+# Tessel Spatial Ecosystem Agent Context Router (`@tessel/root`)
 
-Layer-1 root context router for the `tupynambalucas-dev/tessel` proprietary spatial-social monorepo.
+Layer-1 root context router for the `tupynambalucas-dev/tessel` proprietary spatial-social monorepo bridging asynchronous social networking with synchronous WebGPU/Three.js 3D instances, deterministic Rapier physics, and distributed Fastify 5 + Geckos.io backend authority.
 
 ## Verification Commands (Commands-First)
 
 ```bash
-pnpm --filter @tessel/root typecheck
-pnpm --filter @tessel/root build
+pnpm typecheck
+pnpm build
+pnpm lint
 ```
 
-## Architectural Boundaries
+## Architectural Boundaries & Ubiquitous Language
 
-- **Ecosystem Taxonomy**: Hybrid spatial-social virtual platform, real-time WebGPU interactive 3D simulation, and distributed API/DGS authority.
-- **Monorepo Engine**: Turborepo with strict pnpm catalogs (`catalogMode: 'strict'`).
-- **Domain Separation**:
-  - `apps/api`: Fastify 5 API backend authority, Redis caching, MongoDB/Mongoose models, BullMQ task workers.
-  - `apps/game-server`: Dedicated Game Server (DGS) running authoritative Rapier 3D WASM simulation and Geckos.io WebRTC UDP data channels.
-  - `packages/core`: Single Source of Truth (SSOT) shared TypeScript models, Zod v4 contracts, XState machines, and physics presets.
-  - `packages/game`: 3D spatial simulation, Three.js WebGPU / TSL, React Three Fiber v9, Rapier physics, and Tone.js audio engine.
-  - `packages/hub`: Asynchronous social network UI components, timelines, and Zustand state stores.
-  - `platforms/web`: Vite 8 + React 19 browser host shell.
-  - `platforms/desktop`: Electron 41 + electron-vite desktop host shell.
-  - `studio`: Brand design tokens, SVG React icon catalog, Penpot compose stack, and Blender 3D asset pipelines.
-  - `tools`: Workspace automation scripts and local MCP tooling.
-  - `knowledge-base`: Docusaurus v3 technical documentation portal.
+- **Hub & Instance Architecture**: Asynchronous Social Hub (`packages/hub`, `platforms/web`, `platforms/desktop`) paired with synchronous 3D Spatial Instances (`packages/game`, `apps/game-server`) orchestrated by Backend Authority (`apps/api`).
+- **Shared-First SSOT (`packages/core`)**: `@tessel/core` centralizes Zod v4 contracts, XState v5 state machines, Rapier physics presets, and shared types consumed by all apps and packages.
+- **Monorepo Engine**: Turborepo with strict pnpm catalogs (`catalogMode: 'strict'` in [`pnpm-workspace.yaml`](./pnpm-workspace.yaml)); zero raw dependency versions in package manifests.
 
-## Workspace Navigation
+## Bounded Context Navigation
 
-- [README.md](./README.md): Primary platform documentation and operational runbook.
-- [apps/api/README.md](./apps/api/README.md) ([`AGENTS.md`](./apps/api/AGENTS.md)): API backend authority architecture and route documentation.
-- [apps/game-server/README.md](./apps/game-server/README.md): Dedicated Game Server (DGS) simulation and networking documentation.
-- [packages/README.md](./packages/README.md) ([`AGENTS.md`](./packages/AGENTS.md)): Shared domain packages (`core`, `game`, `hub`).
-- [platforms/README.md](./platforms/README.md) ([`AGENTS.md`](./platforms/AGENTS.md)): Browser (`web`) and Electron (`desktop`) host shells.
-- [studio/README.md](./studio/README.md) ([`AGENTS.md`](./studio/AGENTS.md)): Design system tokens, 3D asset pipeline, and Penpot integration.
-- [tools/README.md](./tools/README.md) ([`AGENTS.md`](./tools/AGENTS.md)): Workspace automation and MCP tooling documentation.
-- [knowledge-base/README.md](./knowledge-base/README.md) ([`AGENTS.md`](./knowledge-base/AGENTS.md)): Docusaurus engineering knowledge base documentation.
+| Layer | Structural Unit                        | Context Router                                           | Documentation                                                | Responsibility                                                      |
+| :---: | :------------------------------------- | :------------------------------------------------------- | :----------------------------------------------------------- | :------------------------------------------------------------------ |
+| **1** | **Monorepo Root (`.`)**                | [`AGENTS.md`](./AGENTS.md)                               | [`README.md`](./README.md)                                   | Turborepo pipelines, strict pnpm catalogs, workspace governance.    |
+| **2** | **Packages (`packages/`)**             | [`packages/AGENTS.md`](./packages/AGENTS.md)             | [`packages/README.md`](./packages/README.md)                 | Shared domain libraries (`core`, `game`, `hub`).                    |
+| **2** | **Platforms (`platforms/`)**           | [`platforms/AGENTS.md`](./platforms/AGENTS.md)           | [`platforms/README.md`](./platforms/README.md)               | Browser (`web`) and Electron (`desktop`) host shells.               |
+| **2** | **Studio (`studio/`)**                 | [`studio/AGENTS.md`](./studio/AGENTS.md)                 | [`studio/README.md`](./studio/README.md)                     | Brand design tokens, SVG icons, Penpot stack, Blender pipelines.    |
+| **2** | **Tools (`tools/`)**                   | [`tools/AGENTS.md`](./tools/AGENTS.md)                   | [`tools/README.md`](./tools/README.md)                       | Workspace automation scripts and local MCP tooling.                 |
+| **2** | **Knowledge Base (`knowledge-base/`)** | [`knowledge-base/AGENTS.md`](./knowledge-base/AGENTS.md) | [`knowledge-base/README.md`](./knowledge-base/README.md)     | Docusaurus v3 technical documentation portal and 3D previews.       |
+| **3** | **Backend API (`apps/api/`)**          | [`apps/api/AGENTS.md`](./apps/api/AGENTS.md)             | [`apps/api/README.md`](./apps/api/README.md)                 | Fastify 5 authority, MongoDB/Mongoose models, Redis/BullMQ workers. |
+| **-** | **Game Server (`apps/game-server/`)**  | —                                                        | [`apps/game-server/README.md`](./apps/game-server/README.md) | Authoritative Rapier 3D WASM simulation and Geckos.io WebRTC sync.  |
 
-## Governance Standards
+## Operational & Security Guardrails
 
-- **Branching Model**: Single-Branch GitHub Flow on `main`. Short-lived branches MUST use Conventional Commit prefixes (`feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `ci/`, `perf/`, `test/`, `build/`, `style/`, `revert/`, `hotfix/`).
-- **Cryptographic Signature**: All Git commits and annotated tags MUST be signed with SSH (`git commit -S -m "..."`).
-- **Conventional Commits**: All commit messages must follow `<type>[optional (<scope>)][!]: <description>` (`<= 72` chars target, `<= 100` chars maximum).
-- **Zero-Emoji Policy**: Emojis are strictly forbidden across all code, PRs, comments, documentation, and agent interactions.
-- **Secret Hygiene**: Never commit plaintext tokens. Sourced via Infisical (`infisical run -- ...`) or local `.env` files.
-- **Language Policy**: Code, comments, commit messages, and documentation must be written strictly in en-US.
+- **Unidirectional Dependencies**: Consume shared contracts strictly from `@tessel/core` and design tokens from `@tessel/studio`; never introduce circular imports across apps or packages.
+- **Secret Hygiene**: Never commit `.env` files or plaintext tokens (`JWT_SECRET`, `SESSION_SECRET`, `MONGO_URI`, `PENPOT_SECRET_KEY`); resolve via Infisical (`infisical run -- ...`) or gitignored local `.env`.
+- **Global Invariants**: SSH-signed Conventional Commits, Single-Branch GitHub Flow on `main`, Zero-Emoji policy, `en-US` code and docs, and 3-layer router ceiling.
 
-## Architectural Plans & Artifact Dual-Storage Standard
+## Architectural Plans & Dual-Storage Matrix
 
-Architectural blueprints, technical analyses, and master plans follow strict enterprise storage standards:
-
-- **Storage Location**: Blueprints, analyses, and reports reside in `<target-repo>/.agents/plans/<artifact-slug>/` (or `<target-repo>/.agents/plans/<artifact-slug>.md`) within the respective repository for which the artifact is created. Creating a `plans/` directory at the root of any repository is strictly prohibited.
-- **Topologies**: Topology 1 (Single-File Artifact) for atomic refactors, analyses, and reports; Topology 2 (Multi-Artifact Suite) for multi-domain frameworks with master `README.md` and numbered domain documents.
-- **Dual-Storage Invariant**: Whenever an agent creates an architectural plan, analysis, or report artifact in the Antigravity conversation directory (`<appDataDir>/brain/<conversation-id>/`), an identical synchronized copy MUST ALWAYS be mirrored in `<target-repo>/.agents/plans/<artifact-slug>/` (or `<target-repo>/.agents/plans/<artifact-slug>.md`).
-- **Ignore & Index Triad**: All repositories ignore `.agents/plans/` in `.gitignore`, while explicitly un-ignoring it in `.ignore` and `.rgignore` (`!.agents/plans/`, `!.agents/plans/**`) and setting `"search.useIgnoreFiles": false` in `.vscode/settings.json` so files can always be attached with `@`.
+- Plans reside under `.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
+- `.agents/plans/` is ignored in `.gitignore` and un-ignored in `.ignore` and `.rgignore`.
 
 ## Required Skills
 
-Agents operating within this repository MUST autonomously engage the corresponding domain skills:
-
-- **Atelier Plugin (`@tupynambalucas-dev/plugin-atelier`)**:
-  - **`plan-architect`**: Designing, structuring, authoring, and auditing architectural plans, technical analyses, and governance reports following the dual-storage standard.
-  - **`router-architect`**: Authoring, auditing, or updating hierarchical `AGENTS.md` context routers.
-- **Repository Governance Plugin (`@tupynambalucas-dev/plugin-repo`)**:
-  - **`pnpm-workspace-architect`**: Maintaining monorepo configurations, pnpm catalogs, package scopes, and Turborepo pipelines.
-  - **`readme-architect` & `readme-auditor`**: Authoring or auditing `README.md` files and preserving recursive navigation.
-  - **`community-health-architect`**: Auditing and aligning governance and health files.
-- **GitHub Flow Plugin (`@tupynambalucas-dev/plugin-github-flow`)**:
-  - **`github-flow-operator`**: Executing Git branching, SSH-signed Conventional Commits, and PR lifecycle workflows.
-- **Secrets Plugin (`@tupynambalucas-dev/plugin-secrets`)**:
-  - **`infisical-vault-operator`**: Managing secrets, environment variables, and Machine Identity tokens.
+- **Atelier**: `router-architect`, `plan-architect`.
+- **GitHub & Repo**: `pnpm-workspace-architect`, `readme-architect`, `readme-auditor`, `community-health-architect`, `github-flow-operator`.
+- **Docs & Secrets**: `docusaurus-architect`, `docusaurus-mdx-architect`, `docusaurus-auditor`, `infisical-vault-operator`.
