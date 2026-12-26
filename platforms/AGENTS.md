@@ -16,6 +16,11 @@ pnpm typecheck
 pnpm build
 ```
 
+## Platform Navigation
+
+- [`desktop/AGENTS.md`](./desktop/AGENTS.md) ([`README.md`](./desktop/README.md)): Electron desktop host shell.
+- [`web/AGENTS.md`](./web/AGENTS.md) ([`README.md`](./web/README.md)): Vite + React browser host shell.
+
 ## Operational Guardrails
 
 - Keep dependencies unidirectional and consume shared contracts from `packages/core`.
