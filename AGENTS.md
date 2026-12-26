@@ -1,6 +1,6 @@
-# Tessel Spatial Ecosystem Agent Context
+# Tessel Spatial Ecosystem Agent Context Router (`tupynambalucas-dev/tessel`)
 
-This document serves as the root context router (Layer 1) for AI agents operating within
+Layer-1 root context router for the `tupynambalucas-dev/tessel` proprietary spatial-social monorepo.
 
 ## Verification Commands (Commands-First)
 
@@ -8,8 +8,6 @@ This document serves as the root context router (Layer 1) for AI agents operatin
 pnpm --filter @tessel/root typecheck
 pnpm --filter @tessel/root build
 ```
-
-the `tupynambalucas-dev/tessel` proprietary software monorepo.
 
 ## Architectural Boundaries
 
@@ -30,16 +28,13 @@ the `tupynambalucas-dev/tessel` proprietary software monorepo.
 ## Workspace Navigation
 
 - [README.md](./README.md): Primary platform documentation and operational runbook.
-- [apps/api/README.md](./apps/api/README.md): API backend authority architecture and route documentation.
+- [apps/api/README.md](./apps/api/README.md) ([`AGENTS.md`](./apps/api/AGENTS.md)): API backend authority architecture and route documentation.
 - [apps/game-server/README.md](./apps/game-server/README.md): Dedicated Game Server (DGS) simulation and networking documentation.
-- [packages/core/README.md](./packages/core/README.md): Core platform shared contracts, XState machines, and Zod schemas.
-- [packages/game/README.md](./packages/game/README.md): Spatial canvas, WebGPU graphics pipeline, and interaction engine.
-- [packages/hub/README.md](./packages/hub/README.md): Social Hub UI layer and state synchronization.
-- [platforms/web/README.md](./platforms/web/README.md): Web client shell documentation.
-- [platforms/desktop/README.md](./platforms/desktop/README.md): Electron desktop client shell documentation.
-- [studio/README.md](./studio/README.md): Design system tokens, 3D asset pipeline, and Penpot integration.
-- [tools/README.md](./tools/README.md): Workspace automation and MCP tooling documentation.
-- [knowledge-base/README.md](./knowledge-base/README.md): Docusaurus engineering knowledge base documentation.
+- [packages/README.md](./packages/README.md) ([`AGENTS.md`](./packages/AGENTS.md)): Shared domain packages (`core`, `game`, `hub`).
+- [platforms/README.md](./platforms/README.md) ([`AGENTS.md`](./platforms/AGENTS.md)): Browser (`web`) and Electron (`desktop`) host shells.
+- [studio/README.md](./studio/README.md) ([`AGENTS.md`](./studio/AGENTS.md)): Design system tokens, 3D asset pipeline, and Penpot integration.
+- [tools/README.md](./tools/README.md) ([`AGENTS.md`](./tools/AGENTS.md)): Workspace automation and MCP tooling documentation.
+- [knowledge-base/README.md](./knowledge-base/README.md) ([`AGENTS.md`](./knowledge-base/AGENTS.md)): Docusaurus engineering knowledge base documentation.
 
 ## Governance Standards
 
